@@ -1,7 +1,8 @@
+import shutil
 import subprocess
 from pathlib import Path
 
-from graphguard.config import RepositoryConfig, load_workspace
+from graphguard.config import RepositoryConfig
 from graphguard.ingestion.git import is_dirty, revision
 from graphguard.ingestion.snapshot import scan_repository, source_lines, stable_id
 
@@ -14,11 +15,18 @@ def test_stable_id_scopes_identity():
     assert stable_id("repo1", "a.py") != stable_id("repo2", "a.py")
 
 
-def test_fixture_scan_uses_committed_source():
+def test_fixture_scan_uses_committed_source(tmp_path: Path):
     root = Path(__file__).resolve().parents[1]
-    config = load_workspace(root / "workspace.example.json")
-    repo = next(item for item in config.repositories if item.slug == "checkout-web")
-    result = scan_repository(repo, revision(repo.path))
+    path = tmp_path / "checkout-web"
+    shutil.copytree(root / "fixtures" / "templates" / "checkout-web", path)
+    def git(*args: str) -> None:
+        subprocess.run(["git", "-C", str(path), *args], check=True, capture_output=True)
+    git("init", "-b", "main")
+    git("add", ".")
+    git("-c", "user.name=GraphGuard Test", "-c", "user.email=test@graphguard.invalid",
+        "commit", "-m", "Fixture")
+    repo = RepositoryConfig(slug="checkout-web", path=path, service="checkout-web")
+    result = scan_repository(repo, revision(path))
     assert any(item.path == "src/checkout.ts" for item in result.files)
     assert all(".git" not in item.path for item in result.files)
 
