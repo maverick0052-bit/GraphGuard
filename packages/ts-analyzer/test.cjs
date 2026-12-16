@@ -1,0 +1,32 @@
+"use strict";
+const assert = require("node:assert/strict");
+const {extract} = require("./analyze.cjs");
+const source = `import express from "express";
+const app = express();
+function local() { return 1; }
+function caller() { return local(); }
+app.post("/checkout", (req, res) => res.json({ok: true}));
+fetch("http://pricing.local/quote", {method: "POST"});
+fetch(variableUrl);
+`;
+const result = extract(source);
+assert(result.nodes.some((node) => node.kind === "route" && node.attributes.path === "/checkout"));
+assert(result.nodes.some((node) => node.kind === "http_callsite" && node.attributes.method === "POST"));
+assert(result.edges.some((edge) => edge.kind === "calls" && edge.source_key === "function:caller" && edge.target_key === "function:local"));
+assert(result.unknowns.some((item) => item.reason === "dynamic_url"));
+const prefixed = extract(`import express from "express";
+const app = express();
+const router = express.Router();
+app.use("/v1", router);
+router.get("/orders/:id", (_req, res) => res.json({ok: true}));
+`);
+assert(prefixed.nodes.some((node) => node.kind === "route" && node.attributes.path === "/v1/orders/:id"));
+const unknownPrefix = extract(`import express from "express";
+const app = express();
+const router = express.Router();
+app.use(runtimePrefix, router);
+router.get("/orders", (_req, res) => res.json({ok: true}));
+`);
+assert(!unknownPrefix.nodes.some((node) => node.kind === "route"));
+assert(unknownPrefix.unknowns.some((item) => item.reason === "dynamic_or_ambiguous_router_prefix"));
+console.log("TypeScript analyzer tests passed");

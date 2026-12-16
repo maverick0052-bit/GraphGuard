@@ -1,0 +1,8 @@
+{
+  "name": "@graphguard/ts-analyzer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Static TypeScript source extractor for GraphGuard",
+  "dependencies": {"typescript": "5.7.3"},
+  "scripts": {"analyze": "node analyze.cjs"}
+}

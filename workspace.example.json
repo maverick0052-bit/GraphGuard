@@ -1,0 +1,12 @@
+{
+  "name": "GraphGuard demo",
+  "allowed_roots": [".demo/repos"],
+  "repositories": [
+    {"slug": "checkout-web", "path": ".demo/repos/checkout-web", "service": "checkout-web"},
+    {"slug": "checkout-api", "path": ".demo/repos/checkout-api", "service": "checkout-api"},
+    {"slug": "pricing-service", "path": ".demo/repos/pricing-service", "service": "pricing-service"}
+  ],
+  "service_destinations": {"checkout-api.local": "checkout-api", "pricing-service.local": "pricing-service"},
+  "database_namespaces": {"checkout-api": "checkout", "pricing-service": "pricing"},
+  "verification_commands": []
+}

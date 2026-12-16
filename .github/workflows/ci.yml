@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-and-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17.2-alpine
+        env:
+          POSTGRES_DB: graphguard
+          POSTGRES_USER: graphguard
+          POSTGRES_PASSWORD: graphguard_local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U graphguard -d graphguard"
+          --health-interval 2s --health-timeout 5s --health-retries 15
+    env:
+      GRAPHGUARD_TEST_DATABASE_URL: postgresql+psycopg://graphguard:graphguard_local@127.0.0.1:5432/graphguard
+      PYTHONPATH: apps/api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: latest-known
+      - name: Install locked dependencies
+        run: |
+          uv sync --locked
+          npm ci --prefix packages/ts-analyzer --no-audit --no-fund
+      - name: PostgreSQL integration and deterministic checks
+        run: |
+          uv run pytest -q
+          node packages/ts-analyzer/test.cjs
+          uv run ruff check apps/api scripts tests migrations
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --prefix apps/web --no-audit --no-fund
+      - name: Typecheck and build
+        env:
+          NEXT_TEST_WASM_DIR: ${{ github.workspace }}/apps/web/node_modules/@next/swc-wasm-nodejs
+        run: |
+          npm run typecheck --prefix apps/web
+          npm run build --prefix apps/web

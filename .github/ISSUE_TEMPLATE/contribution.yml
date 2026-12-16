@@ -1,0 +1,25 @@
+name: Scoped contribution
+description: Propose a focused parser, validator, retrieval, evaluation, UI, or documentation improvement
+labels: [help wanted]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and why it matters
+      description: State the observed gap and user impact. Do not include private repositories or secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Relevant components and suggested direction
+      placeholder: Paths, existing behavior, supported-pattern boundary
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and tests
+      placeholder: Positive and negative cases, provenance expectations, test commands
+    validations:
+      required: true

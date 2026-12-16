@@ -1,0 +1,1 @@
+"""Committed Git snapshot ingestion."""

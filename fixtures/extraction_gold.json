@@ -1,0 +1,22 @@
+{
+  "corpus": "three-repository synthetic fixture at fixtures/templates; labels reviewed against committed template source",
+  "scope": ["imports", "calls", "calls_route", "declares_route", "reads_table", "writes_table"],
+  "positive": [
+    {"split":"development","relation":"writes_table","source":"checkout-api:src/store.ts|sql_callsite|sql_call:4:query","target":"checkout-api:schema.sql|database_entity|checkout.public.orders"},
+    {"split":"development","relation":"declares_route","source":"pricing-service:app/main.py|function|function:quote","target":"pricing-service:app/main.py|route|route:POST:/quote:quote"},
+    {"split":"development","relation":"declares_route","source":"pricing-service:app/main.py|function|function:health","target":"pricing-service:app/main.py|route|route:GET:/health:health"},
+    {"split":"development","relation":"imports","source":"checkout-api:src/server.ts|file|src/server.ts","target":"checkout-api:src/store.ts|file|src/store.ts"},
+    {"split":"development","relation":"imports","source":"checkout-api:src/store.ts|file|src/store.ts","target":"checkout-api:src/database.ts|file|src/database.ts"},
+    {"split":"development","relation":"imports","source":"pricing-service:app/main.py|file|app/main.py","target":"pricing-service:app/pricing.py|file|app/pricing.py"},
+    {"split":"development","relation":"calls","source":"checkout-api:src/server.ts|route|route:POST:/checkout:7","target":"checkout-api:src/store.ts|function|function:saveOrder"},
+    {"split":"development","relation":"calls","source":"pricing-service:app/main.py|function|function:quote","target":"pricing-service:app/pricing.py|function|function:quote_amount"},
+    {"split":"development","relation":"calls_route","source":"checkout-web:src/checkout.ts|http_callsite|http_call:POST:http://checkout-api.local/checkout:5","target":"checkout-api:src/server.ts|route|route:POST:/checkout:7"},
+    {"split":"development","relation":"calls_route","source":"checkout-web:src/checkout.ts|http_callsite|http_call:GET:http://pricing-service.local/health:15","target":"pricing-service:app/main.py|route|route:GET:/health:health"},
+    {"split":"development","relation":"calls_route","source":"checkout-api:src/server.ts|http_callsite|http_call:POST:http://pricing-service.local/quote:10","target":"pricing-service:app/main.py|route|route:POST:/quote:quote"}
+  ],
+  "forbidden": [
+    {"split":"development","reason":"same table name, wrong namespace","relation":"writes_table","source":"checkout-api:src/store.ts|sql_callsite|sql_call:4:query","target":"pricing-service:schema.sql|database_entity|pricing.public.orders"},
+    {"split":"development","reason":"wrong service and method","relation":"calls_route","source":"checkout-web:src/checkout.ts|http_callsite|http_call:POST:http://checkout-api.local/checkout:5","target":"pricing-service:app/main.py|route|route:POST:/quote:quote"},
+    {"split":"development","reason":"same health path, wrong service","relation":"calls_route","source":"checkout-web:src/checkout.ts|http_callsite|http_call:GET:http://pricing-service.local/health:15","target":"checkout-api:src/server.ts|route|route:GET:/health:19"}
+  ]
+}

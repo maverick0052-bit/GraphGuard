@@ -1,0 +1,25 @@
+name: Bug report
+description: Report reproducible behavior in an implemented GraphGuard path
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed and expected behavior
+      description: Describe the smallest reproducer. Remove private source, credentials, and personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: Commands, API request shape, fixture revision, or UI actions
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and checks
+      placeholder: OS, Python/Node/PostgreSQL versions, tests actually run, bounded error excerpt
+    validations:
+      required: true

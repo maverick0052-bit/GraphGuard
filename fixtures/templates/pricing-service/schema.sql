@@ -1,0 +1,4 @@
+CREATE TABLE orders (
+  id BIGSERIAL PRIMARY KEY,
+  amount_minor BIGINT NOT NULL
+);

@@ -1,0 +1,27 @@
+[project]
+name = "graphguard"
+version = "0.1.0"
+description = "Evidence-grounded cross-repository change planning"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "alembic>=1.14,<2",
+  "bm25s>=0.3.17,<0.4",
+  "fastapi>=0.115,<1",
+  "httpx>=0.28,<1",
+  "pathspec>=0.12,<1",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic-settings>=2.7,<3",
+  "sqlalchemy>=2.0,<3",
+  "sqlglot>=30.40,<31",
+  "uvicorn>=0.34,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<9", "ruff>=0.9,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["apps/api"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

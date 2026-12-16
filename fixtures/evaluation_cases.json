@@ -1,0 +1,17 @@
+{
+  "provenance": "Hand-authored synthetic issues and file-level relevance labels for the three GraphGuard fixture repositories; labels are outside indexed roots. These are illustrative, not independently reviewed production labels.",
+  "cases": [
+    {"id": "currency-flow", "split": "development", "issue": "Add currency support to checkout across web request, pricing quote, API response and order storage", "relevant_files": ["checkout-web:src/checkout.ts", "checkout-api:src/server.ts", "checkout-api:src/store.ts", "checkout-api:schema.sql", "pricing-service:app/main.py", "pricing-service:app/pricing.py"]},
+    {"id": "checkout-request", "split": "development", "issue": "Validate checkout request cartId and amountMinor at the API route", "relevant_files": ["checkout-api:src/server.ts"]},
+    {"id": "pricing-rounding", "split": "development", "issue": "Change pricing rounding for quote_amount in minor units", "relevant_files": ["pricing-service:app/pricing.py", "pricing-service:app/main.py"]},
+    {"id": "order-write", "split": "development", "issue": "Persist an extra field when saveOrder inserts into orders", "relevant_files": ["checkout-api:src/store.ts", "checkout-api:src/database.ts", "checkout-api:schema.sql", "checkout-api:src/server.ts"]},
+    {"id": "web-error", "split": "development", "issue": "Improve checkout client handling when POST checkout returns an error", "relevant_files": ["checkout-web:src/checkout.ts"]},
+    {"id": "quote-contract", "split": "development", "issue": "Extend the pricing quote request and response contract used by checkout API", "relevant_files": ["checkout-api:src/server.ts", "pricing-service:app/main.py"]},
+    {"id": "api-health", "split": "development", "issue": "Update the checkout API GET health response", "relevant_files": ["checkout-api:src/server.ts"]},
+    {"id": "pricing-schema", "split": "development", "issue": "Review the pricing service orders table schema only", "relevant_files": ["pricing-service:schema.sql"]},
+    {"id": "historical-orders", "split": "heldout", "issue": "Add a nullable currency code to stored checkout orders and decide how old rows are interpreted", "relevant_files": ["checkout-api:schema.sql", "checkout-api:src/store.ts", "checkout-api:src/server.ts"]},
+    {"id": "direct-pricing-health", "split": "heldout", "issue": "Review the client call to pricing service health and the target health route", "relevant_files": ["checkout-web:src/checkout.ts", "pricing-service:app/main.py"]},
+    {"id": "dynamic-endpoint", "split": "heldout", "issue": "Identify the dynamic fetch URL in the checkout API and explain why the target is unknown", "relevant_files": ["checkout-api:src/server.ts"]},
+    {"id": "duplicate-orders", "split": "heldout", "issue": "Compare the orders table definitions in checkout and pricing namespaces", "relevant_files": ["checkout-api:schema.sql", "pricing-service:schema.sql"]}
+  ]
+}

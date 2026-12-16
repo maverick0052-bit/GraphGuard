@@ -1,0 +1,19 @@
+{
+  "protocol": "predefined synthetic validator claims; one claim or mutation per case",
+  "cases": [
+    {"id":"valid_file","base":"file","mutation":"none","valid":true},
+    {"id":"valid_symbol","base":"symbol","mutation":"none","valid":true},
+    {"id":"valid_route","base":"route","mutation":"none","valid":true},
+    {"id":"valid_database","base":"database","mutation":"none","valid":true},
+    {"id":"valid_relationship","base":"relationship","mutation":"none","valid":true},
+    {"id":"wrong_repository","base":"file","mutation":"wrong_repository","valid":false,"code":"WRONG_REPOSITORY"},
+    {"id":"missing_file","base":"file","mutation":"missing_file","valid":false,"code":"FILE_NOT_FOUND"},
+    {"id":"unrelated_evidence","base":"file","mutation":"unrelated_evidence","valid":false,"code":"UNRELATED_EVIDENCE"},
+    {"id":"out_of_bundle","base":"file","mutation":"out_of_bundle","valid":false,"code":"UNKNOWN_EVIDENCE"},
+    {"id":"missing_symbol","base":"symbol","mutation":"missing_symbol","valid":false,"code":"FABRICATED_NODE"},
+    {"id":"wrong_method","base":"route","mutation":"wrong_method","valid":false,"code":"ROUTE_METHOD_MISMATCH"},
+    {"id":"wrong_service","base":"route","mutation":"wrong_service","valid":false,"code":"WRONG_SERVICE"},
+    {"id":"wrong_namespace","base":"database","mutation":"wrong_namespace","valid":false,"code":"DATABASE_NAMESPACE_MISMATCH"},
+    {"id":"fabricated_relationship","base":"relationship","mutation":"fabricated_relationship","valid":false,"code":"FABRICATED_RELATIONSHIP"}
+  ]
+}
